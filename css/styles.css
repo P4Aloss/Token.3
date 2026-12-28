@@ -1,0 +1,283 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #181818;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+button,
+label {
+    font: inherit;
+}
+
+.topbar {
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 20px;
+    background: #292929;
+    border-bottom: 1px solid #414141;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.topbar-subtitle {
+    color: #999;
+    font-size: 13px;
+}
+
+.editor {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 245px;
+}
+
+.panel {
+    padding: 18px;
+    overflow-y: auto;
+    background: #252525;
+}
+
+.left-panel {
+    border-right: 1px solid #414141;
+}
+
+.right-panel {
+    border-left: 1px solid #414141;
+}
+
+.panel h2 {
+    margin: 0 0 24px;
+    font-size: 17px;
+}
+
+.panel h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.tool-section {
+    margin-bottom: 28px;
+}
+
+.primary-button,
+.secondary-button {
+    width: 100%;
+    min-height: 38px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.primary-button {
+    background: #3978c8;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #498bdf;
+}
+
+.secondary-button {
+    background: #3a3a3a;
+    color: #eee;
+}
+
+.secondary-button:hover {
+    background: #4a4a4a;
+}
+
+.help-text {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.workspace {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.canvas-area {
+    width: min(100%, 680px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #202020;
+    background-image:
+        linear-gradient(45deg, #292929 25%, transparent 25%),
+        linear-gradient(-45deg, #292929 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #292929 75%),
+        linear-gradient(-45deg, transparent 75%, #292929 75%);
+    background-size: 24px 24px;
+    background-position:
+        0 0,
+        0 12px,
+        12px -12px,
+        -12px 0;
+    border: 1px solid #444;
+}
+
+#tokenCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+}
+
+#tokenCanvas:active {
+    cursor: grabbing;
+}
+
+.canvas-toolbar {
+    width: min(100%, 680px);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    color: #999;
+    font-size: 12px;
+}
+
+.layer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    background: #353535;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.layer-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #5599e8;
+}
+
+.properties-title {
+    margin-top: 35px !important;
+}
+
+.property {
+    display: flex;
+    justify-content: space-between;
+    color: #bbb;
+    font-size: 13px;
+}
+
+
+.header-actions {
+    margin-left: auto;
+}
+
+.export-button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 5px;
+    background: #3984d6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.export-button:hover {
+    background: #4b96e8;
+}
+
+.export-button:active {
+    background: #2866aa;
+}
+
+
+.layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.layer-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px;
+    background: #303030;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.layer-item.selected {
+    background: #263b55;
+    border-color: #498bdf;
+}
+
+.layer-name {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.layer-action {
+    border: none;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+    padding: 3px;
+    font-size: 14px;
+}
+
+.layer-action:hover {
+    color: white;
+}
+
+.layer-actions {
+    margin-top: 12px;
+}
+
+.layer-actions button {
+    width: 100%;
+}
+
+.layer-order {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.layer-order button {
+    font-size: 10px;
+    padding: 1px 4px;
+}

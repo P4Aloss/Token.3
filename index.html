@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token.3</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+
+<header class="topbar">
+    <h1>Token.3</h1>
+    <span class="topbar-subtitle">Editor de tokens</span>
+
+    <div class="header-actions">
+        <button id="exportButton" class="export-button">
+            Exportar PNG
+        </button>
+    </div>
+</header>
+
+
+    <main class="editor">
+        <aside class="panel left-panel">
+            <h2>Herramientas</h2>
+
+            <section class="tool-section">
+                <h3>Imagen base</h3>
+                <label class="primary-button" for="imageInput">
+                    Importar imagen
+                </label>
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    hidden
+                >
+                <p class="help-text">
+                    Importa una imagen para utilizarla como personaje del token.
+                </p>
+            </section>
+
+            <section class="tool-section">
+                <h3>Máscara circular</h3>
+                <p class="help-text">
+                    La imagen base se mantiene recortada dentro del círculo.
+                </p>
+                <button id="fitButton" class="secondary-button">
+                    Ajustar imagen al círculo
+                </button>
+            </section>
+
+            <section class="tool-section">
+                <h3>Controles</h3>
+                <p class="help-text">
+                    Arrastra la imagen para moverla. Usa la rueda del ratón para acercar o alejar.
+                </p>
+                <button id="resetButton" class="secondary-button">
+                    Restablecer imagen
+                </button>
+            </section>
+        </aside>
+
+        <section class="workspace">
+            <div class="canvas-area">
+                <canvas id="tokenCanvas" width="800" height="800"></canvas>
+            </div>
+
+            <div class="canvas-toolbar">
+                <span id="imageStatus">No hay ninguna imagen cargada</span>
+                <span>Zoom: rueda del ratón</span>
+            </div>
+        </section>
+
+
+    <aside class="panel right-panel">
+        <h2>Capas</h2>
+
+        <div class="zoom-indicator">
+        Zoom: <span id="zoomValue">100%</span>
+        </div>
+
+        <div id="layersList" class="layers-list"></div>
+
+        <div class="layer-actions">
+         <button id="addLayerButton" class="secondary-button">
+                + Nueva capa
+                </button>
+        </div>
+
+        <h2 class="properties-title">Propiedades</h2>
+
+        <div id="layerProperties">
+            <p class="help-text">
+               Selecciona una capa para ver sus propiedades.
+                </p>
+        </div>
+    </aside>
+
+    </main>
+
+<script src="js/layers.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
